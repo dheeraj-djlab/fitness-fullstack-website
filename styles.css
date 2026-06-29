@@ -1,0 +1,803 @@
+:root {
+  --bg-color: #000;
+  --container-bg: #111;
+  --text-color: #f0f0f0;
+  --accent: #FFA500;
+  --accent-dark: #FF8C00;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  background-color: #000; /* black background */
+  color: #f0f0f0; 
+  overflow-x: hidden;
+  min-width: 280px;
+}
+
+.container {
+  padding-top: 90px; /* ensures heading starts below the header */
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  min-width: 280px;
+  margin: 40px auto;
+  padding-left:20px;
+  padding-right:20px;
+  padding-bottom: 20px;
+  background: #111;
+  color: #f0f0f0;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #FFA500; 
+  margin-bottom: 20px;
+  font-size: 40px;
+}
+
+h2 {
+  text-align: center;
+  color: #FFA500; 
+  margin-bottom: 20px;
+  font-size: 30px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  background: #333;
+  color:#FFA500;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab:hover, .tab.active {
+  background: #FFA500;
+  color: #000;
+}
+
+.card {
+  background: #1a1a1a;
+  color:#FFA500;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+
+.plate-img {
+  width: 100%;
+  max-width: 400px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.caption {
+  text-align: center;
+  font-style: italic;
+  color: #555;
+  margin-top: 10px;
+}
+.tips-grid, .concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* UPDATED */
+  gap: 20px;
+}
+
+/* Section Title */
+#diet-tips h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #FFA500;
+}
+
+/* Tips Grid Layout */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Each tip card */
+.tip-card {
+  background: #1a1a1a;  /* Light teal */
+  border-radius: 12px;
+  padding: 20px 25px;
+  text-decoration: none;
+  color: #FFA500;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Hover effect */
+.tip-card:hover {
+  background: #FFA500;
+  color: #000;
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(247, 138, 44, 0.4);
+}
+
+/* Tip card title */
+.tip-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+/* Tip card description */
+.tip-card p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+/* BMI Calculator Section */
+#bmi-calculator {
+  margin-top: 50px;
+  text-align: center;
+}
+
+#bmi-calculator h2 {
+  font-size: 2rem;
+  color: #FFA500;
+  margin-bottom: 20px;
+}
+
+/* BMI Card Link Styled Like a Tip Card */
+.bmi-card {
+  display: inline-block;
+  background: #1a1a1a;
+  padding: 25px 30px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #FFA500;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 300px;
+  margin: 15px;
+}
+
+.bmi-card:hover {
+  background: #FFA500;
+  color: #000;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(228, 146, 46, 0.4);
+}
+
+.bmi-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.bmi-card p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+/* Additional Nutrition Concepts Section */
+#additional-concepts {
+  margin-top: 60px;
+}
+
+#additional-concepts h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #FFA500;
+  margin-bottom: 30px;
+}
+
+/* Grid for concepts */
+.concepts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 0 10px;
+}
+
+/* Concept cards */
+.concept-card {
+  background: #1a1a1a;
+  border-radius: 14px;
+  padding: 22px 26px;
+  color: #FFA500;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-weight: 500;
+}
+
+.concept-card:hover {
+  background: #FFA500;
+  color: #000;
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(214, 136, 26, 0.5);
+}
+
+.concept-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+}
+
+.concept-card p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+ .button {
+  background-color: #1a1a1a;
+  color: #FFA500;
+  padding: 12px 24px;
+  text-decoration: none;
+  
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+
+.button:hover {
+  background: #FFA500;
+  color: #000;
+}
+
+/* Additional Concepts Link Section */
+#additional-concepts-link {
+  margin-top: 40px;
+}
+
+#additional-concepts-link h2 {
+  font-size: 30px;
+  padding: 10px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .concept-card {
+    padding: 18px 20px;
+  }
+  .concept-card h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .tip-card {
+    padding: 15px 20px;
+  }
+  .tip-card h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ========================================
+   COMPREHENSIVE RESPONSIVE DESIGN
+   Breakpoints: 320px, 375px, 425px, 768px, 1024px
+   ======================================== */
+
+/* Large Tablets and Small Laptops - 1024px */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 900px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  
+  h1 {
+    font-size: 36px;
+  }
+  
+  h2 {
+    font-size: 2rem;
+  }
+  
+  .tips-grid, .concepts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Tablets - 768px */
+@media (max-width: 768px) {
+  .container {
+    max-width: 720px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin: 30px auto;
+    padding-top: 80px;
+  }
+  
+  h1 {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+  
+  .tabs {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .tab {
+    padding: 9px 16px;
+    font-size: 15px;
+  }
+  
+  .card {
+    padding: 18px;
+    font-size: 15px;
+  }
+  
+  .plate-img {
+    max-width: 350px;
+  }
+  
+  .tips-grid, .concepts-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  
+  .tip-card, .concept-card {
+    padding: 18px 22px;
+  }
+  
+  .tip-card h3, .concept-card h3 {
+    font-size: 1.4rem;
+  }
+  
+  .tip-card p, .concept-card p {
+    font-size: 0.95rem;
+  }
+  
+  .bmi-card {
+    padding: 20px 25px;
+    max-width: 280px;
+  }
+  
+  .bmi-card h3 {
+    font-size: 1.4rem;
+  }
+  
+  .button {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+  
+  #diet-tips h2, #additional-concepts h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Large Mobile - 425px */
+@media (max-width: 425px) {
+  body {
+    min-width: 320px;
+  }
+  
+  .container {
+    max-width: 100%;
+    margin: 20px 10px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 70px;
+    padding-bottom: 15px;
+    border-radius: 12px;
+  }
+  
+  h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .tabs {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  
+  .tab {
+    padding: 8px 14px;
+    font-size: 14px;
+    flex: 1 1 calc(33.33% - 6px);
+    min-width: 90px;
+  }
+  
+  .card {
+    padding: 15px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  
+  .plate-img {
+    max-width: 300px;
+  }
+  
+  .tips-grid, .concepts-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  
+  .tip-card, .concept-card {
+    padding: 16px 18px;
+  }
+  
+  .tip-card h3, .concept-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+  
+  .tip-card p, .concept-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  
+  .bmi-card {
+    padding: 18px 20px;
+    max-width: 100%;
+    margin: 10px;
+  }
+  
+  .bmi-card h3 {
+    font-size: 1.3rem;
+  }
+  
+  .bmi-card p {
+    font-size: 0.9rem;
+  }
+  
+  .button {
+    padding: 9px 18px;
+    font-size: 0.9rem;
+  }
+  
+  #diet-tips h2, #additional-concepts h2 {
+    font-size: 1.6rem;
+  }
+  
+  #bmi-calculator h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Small Mobile - 375px */
+@media (max-width: 375px) {
+  .container {
+    margin: 15px 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 65px;
+    padding-bottom: 12px;
+  }
+  
+  h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  
+  .tabs {
+    gap: 5px;
+  }
+  
+  .tab {
+    padding: 7px 12px;
+    font-size: 13px;
+    min-width: 80px;
+    border-radius: 20px;
+  }
+  
+  .card {
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .plate-img {
+    max-width: 280px;
+  }
+  
+  .caption {
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+  
+  .tips-grid, .concepts-grid {
+    gap: 12px;
+  }
+  
+  .tip-card, .concept-card {
+    padding: 14px 16px;
+    border-radius: 10px;
+  }
+  
+  .tip-card h3, .concept-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 7px;
+  }
+  
+  .tip-card p, .concept-card p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  
+  .bmi-card {
+    padding: 16px 18px;
+    margin: 8px;
+  }
+  
+  .bmi-card h3 {
+    font-size: 1.2rem;
+  }
+  
+  .bmi-card p {
+    font-size: 0.85rem;
+  }
+  
+  .button {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+  
+  #diet-tips h2, #additional-concepts h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  
+  #bmi-calculator h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Extra Small Mobile - 320px */
+@media (max-width: 320px) {
+  body {
+    min-width: 280px;
+  }
+  
+  .container {
+    margin: 12px 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 60px;
+    padding-bottom: 10px;
+    border-radius: 10px;
+  }
+  
+  h1 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  
+  h2 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+  
+  .tabs {
+    gap: 4px;
+    flex-direction: column;
+  }
+  
+  .tab {
+    padding: 8px 10px;
+    font-size: 12px;
+    width: 100%;
+    min-width: auto;
+    border-radius: 18px;
+  }
+  
+  .card {
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 8px;
+  }
+  
+  .plate-img {
+    max-width: 250px;
+  }
+  
+  .caption {
+    font-size: 0.75rem;
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+  
+  .tips-grid, .concepts-grid {
+    gap: 10px;
+  }
+  
+  .tip-card, .concept-card {
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  
+  .tip-card h3, .concept-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+  
+  .tip-card p, .concept-card p {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  
+  .bmi-card {
+    padding: 14px 16px;
+    margin: 6px;
+    max-width: 100%;
+  }
+  
+  .bmi-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  
+  .bmi-card p {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  
+  .button {
+    padding: 7px 14px;
+    font-size: 0.75rem;
+    border-radius: 5px;
+  }
+  
+  #diet-tips h2, #additional-concepts h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+  
+  #bmi-calculator h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+  
+  #additional-concepts-link h2 {
+    font-size: 1.2rem !important;
+    padding: 8px !important;
+  }
+}
+
+/* Ultra Small Screens - Below 280px */
+@media (max-width: 280px) {
+  body {
+    min-width: 240px;
+  }
+  
+  .container {
+    margin: 10px 3px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 55px;
+    padding-bottom: 8px;
+    border-radius: 8px;
+  }
+  
+  h1 {
+    font-size: 18px !important;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 1rem !important;
+    margin-bottom: 12px;
+  }
+  
+  .tabs {
+    gap: 3px;
+  }
+  
+  .tab {
+    padding: 7px 8px;
+    font-size: 11px;
+    border-radius: 15px;
+  }
+  
+  .card {
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  
+  .plate-img {
+    max-width: 220px;
+  }
+  
+  .caption {
+    font-size: 0.7rem;
+  }
+  
+  .tips-grid, .concepts-grid {
+    gap: 8px;
+  }
+  
+  .tip-card, .concept-card {
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  
+  .tip-card h3, .concept-card h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+  }
+  
+  .tip-card p, .concept-card p {
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+  
+  .bmi-card {
+    padding: 12px 14px;
+    margin: 5px;
+  }
+  
+  .bmi-card h3 {
+    font-size: 1rem;
+  }
+  
+  .bmi-card p {
+    font-size: 0.7rem;
+  }
+  
+  .button {
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    border-radius: 4px;
+  }
+  
+  #diet-tips h2, #additional-concepts h2, #bmi-calculator h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 12px;
+  }
+  
+  #additional-concepts-link h2 {
+    font-size: 1.1rem !important;
+    padding: 6px !important;
+  }
+}

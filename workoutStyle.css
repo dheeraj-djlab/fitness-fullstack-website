@@ -1,0 +1,1000 @@
+/* ===== Global Body ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #e0e0e0;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ===== Main Section Layout ===== */
+main {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+#workouts {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* ===== Sidebar Filters ===== */
+.sidebar {
+  width: 220px;
+  min-width: 200px;
+  max-width: 220px;
+  background: #121212;
+  padding: 1rem;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.sidebar h3, .sidebar h4 {
+  color: #ff6b35;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.sidebar input[type="checkbox"] {
+  margin-right: 0.5rem;
+  width: 18px;
+  height: 18px;
+  accent-color: #ff6b35;
+  border: none;
+  outline: none;
+}
+
+/* ===== Workout Cards Container ===== */
+.workout-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  justify-content: center;
+  gap: 1.5rem;
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Individual Card */
+.card {
+  width: 100% !important;
+  max-width: 100%;
+  min-height: 450px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #ff6b35;
+}
+
+.card img {
+  width: 100%;
+  max-width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.card h4 {
+  margin: 0 0 0.5rem 0;
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.card p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.card .difficulty {
+  margin-top: 0.5rem;
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.card button {
+  margin-top: 0.5rem;
+  width: 100%;
+  background: #ff6b35;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.card button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+/* Card content flex grow */
+.card-content {
+  flex-grow: 1;
+}
+
+/* ===== Routine Table Section ===== */
+.routine-section {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: 0 1rem;
+}
+
+.routine-section h3 {
+  margin-left: 1rem;
+}
+
+/* ===== Level Select & CSV Buttons ===== */
+#levelSelect, #downloadCsv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border-radius: 20px;
+  padding: 0.8rem 1rem;
+  border: none;
+  color: #ff6b35;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0px 10px rgb(255, 114, 32);
+  margin: 10px 5px 20px 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#levelSelect:hover, #downloadCsv:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgb(255, 130, 28);
+}
+
+#levelSelect option {
+  background: #1a1a1a;
+  color: #ff6b35;
+}
+
+/* ===== Table ===== */
+.routine-section table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #121212;
+  table-layout: auto;
+}
+
+.routine-section {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #121212;
+}
+
+th, td {
+  padding: 0.7rem 1.5rem;
+  text-align: left;
+}
+
+th {
+  background: #1a1a1a;
+  color: #ff6b35;
+}
+
+td {
+  border-bottom: 1px solid #222;
+}
+
+/* ===== Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: #121212;
+  padding: 1rem;
+  border-radius: 20px;
+  position: relative;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 0 20px #ff6b35;
+  box-sizing: border-box;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#closeModal {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  color: #ff6b35;
+  font-size: 1.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Search Filter Bar ===== */
+.search-filter-bar {
+  position: sticky;
+  top: 68px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background-color: #0d0d0d;
+  border-bottom: 2px solid #ff6b35;
+  margin-top: 68px;
+  max-width: 100%;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.search-filter-bar input {
+  flex: 1;
+  max-width: 600px;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 2px solid #1f1f1f;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.search-filter-bar input::placeholder {
+  color: #666;
+}
+
+.search-filter-bar input:focus {
+  border-color: #ff6b35;
+  box-shadow: 0 0 6px #ff6b35;
+}
+
+.search-filter-bar button {
+  background: #ff6b35;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.search-filter-bar button:hover {
+  transform: scale(1.05);
+}
+
+/* No Results */
+.no-results {
+  padding: 2rem;
+  color: #ff6b35;
+  text-align: center;
+  width: 100%;
+  grid-column: 1 / -1;
+  animation: fadeIn 0.5s ease;
+}
+
+.no-results p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Responsive Design ===== */
+
+/* Large Screens (1400px and above) */
+@media (min-width: 1400px) {
+  #workouts {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 350px));
+    justify-content: center;
+    max-width: 1400px;
+  }
+
+  .card {
+    max-width: 350px;
+  }
+
+  .routine-section {
+    max-width: 1600px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+  }
+
+  table {
+    max-width: 100%;
+  }
+}
+
+/* Medium-Large Screens (1200px - 1399px) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  #workouts {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .card {
+    max-width: 320px;
+  }
+
+  .routine-section {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+  }
+}
+
+/* Desktop Screens (1025px - 1199px) */
+@media (min-width: 1025px) and (max-width: 1199px) {
+  #workouts {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 300px));
+    justify-content: center;
+  }
+
+  .card {
+    max-width: 300px;
+  }
+
+  .routine-section {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+  }
+}
+
+/* Desktop & Large Tablets (1024px and below) */
+@media (max-width: 1024px) {
+  #workouts {
+    padding: 1rem 0.5rem;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+
+  .sidebar {
+    width: 180px;
+    min-width: 180px;
+    max-width: 180px;
+  }
+
+  .routine-section {
+    padding: 0 0.5rem;
+  }
+}
+
+/* Tablets (901px - 1024px) - Better spacing */
+@media (min-width: 901px) and (max-width: 1024px) {
+  #workouts {
+    padding: 0.8rem;
+    gap: 0.8rem;
+  }
+
+  .sidebar {
+    width: 170px;
+    min-width: 170px;
+    max-width: 170px;
+    padding: 0.9rem;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+
+  .card img {
+    height: 170px;
+  }
+}
+
+/* Tablets (769px - 900px) - Critical Range */
+@media (min-width: 769px) and (max-width: 900px) {
+  #workouts {
+    padding: 0.8rem 0.5rem;
+    gap: 0.7rem;
+  }
+
+  .sidebar {
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+    padding: 0.7rem;
+  }
+
+  .sidebar h4 {
+    font-size: 0.9rem;
+  }
+
+  .sidebar label {
+    font-size: 0.85rem;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+
+  .card {
+    max-width: 100%;
+    padding: 0.8rem;
+  }
+
+  .card img {
+    height: 150px;
+  }
+
+  .card h4 {
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+  }
+}
+
+/* Tablets (768px and below) - Stack Layout */
+@media (max-width: 768px) {
+  .search-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    top: 64px;
+    margin-top: 64px;
+    gap: 0.8rem;
+  }
+
+  .search-filter-bar input,
+  .search-filter-bar button {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #workouts {
+    flex-direction: column !important;
+    padding: 1rem;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar h3 {
+    grid-column: 1 / -1;
+  }
+
+  .workout-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 1.2rem;
+    padding: 0 0.5rem;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Table responsiveness for tablets */
+  .routine-section {
+    padding: 0 1rem;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+  }
+}
+
+/* Mobile Devices (480px - 767px) */
+@media (max-width: 480px) {
+  .search-filter-bar {
+    padding: 0.8rem;
+    top: 60px;
+    margin-top: 60px;
+  }
+
+  .search-filter-bar input {
+    padding: 0.7rem 0.9rem;
+    font-size: 15px;
+  }
+
+  .search-filter-bar button {
+    padding: 0.7rem 1rem;
+    font-size: 15px;
+  }
+
+  #workouts {
+    padding: 0.8rem;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .sidebar h3 {
+    font-size: 1.2rem;
+  }
+
+  .sidebar h4 {
+    margin-top: 0.8rem;
+    font-size: 1rem;
+  }
+
+  .workout-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .card img {
+    height: 160px;
+  }
+
+  /* Table to card layout */
+  .routine-section {
+    padding: 0 0.8rem;
+    overflow-x: hidden;
+  }
+
+  .routine-section h3 {
+    font-size: 1.3rem;
+    margin-left: 0.5rem;
+  }
+
+  #levelSelect, #downloadCsv {
+    width: 100%;
+    margin: 8px 0;
+    padding: 0.7rem 1rem;
+    font-size: 14px;
+  }
+
+  .routine-section {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    min-width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody, tr {
+    display: block;
+    width: 100%;
+  }
+
+  tr {
+    margin-bottom: 1.5rem;
+    border: 1px solid #ff6b35;
+    border-radius: 8px;
+    background: #1a1a1a;
+    padding: 1rem;
+  }
+
+  td {
+    display: block;
+    text-align: left;
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px dotted #333;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td:last-child {
+    border-bottom: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0.5rem;
+    width: 45%;
+    font-weight: bold;
+    color: #ff6b35;
+    text-align: left;
+  }
+
+  /* Add labels via JavaScript */
+  td:nth-child(1)::before { content: "Day: "; }
+  td:nth-child(2)::before { content: "Focus: "; }
+  td:nth-child(3)::before { content: "Exercises: "; }
+  td:nth-child(4)::before { content: "Duration/Notes: "; }
+}
+
+/* Small Mobile (375px - 425px) */
+@media (max-width: 425px) {
+  .search-filter-bar {
+    padding: 0.7rem;
+    top: 60px;
+    margin-top: 60px;
+  }
+
+  #workouts {
+    padding: 0.5rem;
+  }
+
+  .sidebar {
+    padding: 0.7rem;
+  }
+
+  .sidebar h3 {
+    font-size: 1.1rem;
+  }
+
+  .sidebar h4 {
+    font-size: 0.95rem;
+    margin-top: 0.6rem;
+  }
+
+  .sidebar label {
+    font-size: 0.9rem;
+  }
+
+  .workout-cards {
+    padding: 0 0.3rem;
+    gap: 0.8rem;
+  }
+
+  .card {
+    padding: 0.8rem;
+  }
+
+  .card h4 {
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+  }
+
+  .card button {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .routine-section h3 {
+    font-size: 1.2rem;
+  }
+
+  #levelSelect, #downloadCsv {
+    padding: 0.6rem 0.8rem;
+    font-size: 13px;
+  }
+
+  td {
+    padding: 0.5rem 0.3rem;
+    padding-left: 48%;
+    font-size: 0.9rem;
+  }
+
+  td::before {
+    font-size: 0.85rem;
+    width: 46%;
+  }
+}
+
+/* Extra Small Mobile (320px - 375px) */
+@media (max-width: 375px) {
+  .search-filter-bar {
+    padding: 0.6rem;
+    top: 55px;
+    margin-top: 55px;
+  }
+
+  .search-filter-bar input {
+    padding: 0.6rem 0.8rem;
+    font-size: 14px;
+  }
+
+  .search-filter-bar button {
+    padding: 0.6rem 0.8rem;
+    font-size: 14px;
+  }
+
+  #workouts {
+    padding: 0.4rem;
+  }
+
+  .sidebar {
+    padding: 0.6rem;
+  }
+
+  .sidebar h3 {
+    font-size: 1rem;
+  }
+
+  .sidebar h4 {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .sidebar label {
+    font-size: 0.85rem;
+  }
+
+  .workout-cards {
+    padding: 0 0.2rem;
+    gap: 0.7rem;
+  }
+
+  .card {
+    padding: 0.7rem;
+  }
+
+  .card img {
+    height: 140px;
+  }
+
+  .card h4 {
+    font-size: 0.95rem;
+  }
+
+  .card p {
+    font-size: 0.8rem;
+  }
+
+  .card button {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .routine-section {
+    padding: 0 0.5rem;
+  }
+
+  .routine-section h3 {
+    font-size: 1.1rem;
+    margin-left: 0.3rem;
+  }
+
+  #levelSelect, #downloadCsv {
+    padding: 0.5rem 0.7rem;
+    font-size: 12px;
+  }
+
+  td {
+    padding: 0.4rem 0.2rem;
+    padding-left: 50%;
+    font-size: 0.85rem;
+  }
+
+  td::before {
+    font-size: 0.8rem;
+    width: 48%;
+  }
+}
+
+/* Very Small Mobile (320px and below) - CRITICAL */
+@media (max-width: 320px) {
+  .search-filter-bar {
+    padding: 0.5rem;
+    top: 50px;
+    margin-top: 50px;
+    gap: 0.5rem;
+  }
+
+  .search-filter-bar input {
+    padding: 0.5rem 0.7rem;
+    font-size: 13px;
+  }
+
+  .search-filter-bar button {
+    padding: 0.5rem 0.7rem;
+    font-size: 13px;
+  }
+
+  #workouts {
+    padding: 0.3rem;
+  }
+
+  .sidebar {
+    padding: 0.5rem;
+    gap: 0.3rem;
+  }
+
+  .sidebar h3 {
+    font-size: 0.95rem;
+  }
+
+  .sidebar h4 {
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .sidebar label {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .sidebar input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+
+  .workout-cards {
+    padding: 0 0.2rem;
+    gap: 0.6rem;
+  }
+
+  .card {
+    padding: 0.6rem;
+    min-height: auto;
+    border-radius: 8px;
+  }
+
+  .card img {
+    height: 120px;
+    border-radius: 8px;
+  }
+
+  .card h4 {
+    font-size: 0.9rem;
+  }
+
+  .card p {
+    font-size: 0.75rem;
+    margin: 0.2rem 0;
+  }
+
+  .card button {
+    padding: 0.45rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .routine-section {
+    padding: 0 0.3rem;
+  }
+
+  .routine-section h3 {
+    font-size: 1rem;
+    margin-left: 0.2rem;
+  }
+
+  #levelSelect, #downloadCsv {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    font-size: 11px;
+    margin: 5px 0;
+  }
+
+  tr {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  td {
+    padding: 0.35rem 0.2rem;
+    padding-left: 52%;
+    font-size: 0.8rem;
+  }
+
+  td::before {
+    font-size: 0.75rem;
+    width: 50%;
+    left: 0.2rem;
+  }
+
+  /* Modal adjustments */
+  .modal-content {
+    width: 95%;
+    padding: 0.8rem;
+  }
+
+  #closeModal {
+    font-size: 1.2rem;
+  }
+
+  #demoTitle {
+    font-size: 0.95rem;
+  }
+}

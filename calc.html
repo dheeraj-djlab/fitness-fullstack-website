@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 450px;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 28px;
+      color: #0077b6;
+    }
+
+    h1 i {
+      margin-right: 8px;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    form label i {
+      margin-right: 6px;
+      color: #0077b6;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: border-color 0.2s ease-in-out;
+    }
+
+    form input:focus {
+      border-color: #0077b6;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #0077b6;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #005f87;
+    }
+
+    button:focus,
+    a:focus {
+      outline: 3px solid #0077b6;
+      outline-offset: 3px;
+    }
+
+    #result {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: #e9f5ff;
+      border-left: 5px solid #0077b6;
+      border-radius: 8px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    #result h3 {
+      margin-bottom: 10px;
+      color: #023e8a;
+    }
+
+    #result h4 {
+      margin-bottom: 8px;
+      color: #0096c7;
+    }
+
+    #result p {
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* BMI Scale */
+    .scale-container {
+      margin-top: 30px;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .scale-bar {
+      position: relative;
+      height: 14px;
+      display: flex;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .scale-bar div {
+      flex: 1;
+      height: 100%;
+    }
+
+    .scale-bar .underweight { background: #ffadad; }
+    .scale-bar .normal      { background: #caffbf; }
+    .scale-bar .overweight  { background: #fdffb6; }
+    .scale-bar .obese       { background: #ffb3c1; }
+
+    .scale-bar .indicator {
+      position: absolute;
+      top: -5px;
+      width: 10px;
+      height: 24px;
+      background: #0077b6;
+      border-radius: 4px;
+      transition: left 0.6s ease-in-out;
+      z-index: 10;
+    }
+
+    /* Tooltip Styling */
+    .scale-bar div:not(.indicator) {
+      position: relative;
+      cursor: help;
+    }
+
+    .scale-bar div:not(.indicator)::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .scale-bar div:not(.indicator)::before {
+      content: '';
+      position: absolute;
+      bottom: 115%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: #333 transparent transparent transparent;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 20;
+    }
+
+    .scale-bar div:not(.indicator):hover::after,
+    .scale-bar div:not(.indicator):hover::before,
+    .scale-bar div:not(.indicator):focus::after,
+    .scale-bar div:not(.indicator):focus::before {
+      opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-link {
+      display: inline-block;
+      background-color: #0077b6;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+      font-size: 16px;
+    }
+
+    .back-link:hover {
+      background-color: #005f87;
+    }
+
+    /* Screen reader only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* ========================================
+       COMPREHENSIVE RESPONSIVE DESIGN
+       Breakpoints: 320px, 375px, 425px, 768px, 1024px
+       ======================================== */
+
+    /* Tablets - 768px */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .container {
+        padding: 35px 25px;
+        width: 95%;
+      }
+
+      h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .scale-container {
+        margin-top: 25px;
+      }
+
+      .scale-labels {
+        font-size: 12px;
+      }
+
+      .back-link {
+        padding: 9px 18px;
+        font-size: 15px;
+      }
+    }
+
+    /* Large Mobile - 425px */
+    @media (max-width: 425px) {
+      body {
+        padding: 15px 8px;
+      }
+
+      .container {
+        padding: 30px 20px;
+        width: 96%;
+        max-width: 100%;
+      }
+
+      h1 {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+
+      h1 i {
+        margin-right: 6px;
+        font-size: 20px;
+      }
+
+      form label {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      form input {
+        padding: 9px 12px;
+        margin-bottom: 16px;
+        font-size: 14px;
+      }
+
+      button {
+        padding: 11px;
+        font-size: 15px;
+      }
+
+      #result {
+        margin-top: 20px;
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      #result h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      #result h4 {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      #result p {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .scale-container {
+        margin-top: 20px;
+      }
+
+      .scale-labels {
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+
+      .scale-bar {
+        height: 12px;
+      }
+
+      .scale-bar .indicator {
+        width: 8px;
+        height: 20px;
+      }
+
+      .scale-bar div:not(.indicator)::after {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+
+      .back-link {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+
+    /* Small Mobile - 375px */
+    @media (max-width: 375px) {
+      body {
+        padding: 12px 6px;
+      }
+
+      .container {
+        padding: 25px 18px;
+      }
+
+      h1 {
+        font-size: 20px;
+        margin-bottom: 16px;
+      }
+
+      h1 i {
+        font-size: 18px;
+      }
+
+      form label {
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+
+      form input {
+        padding: 8px 10px;
+        margin-bottom: 14px;
+        font-size: 13px;
+      }
+
+      button {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      #result {
+        margin-top: 18px;
+        padding: 10px;
+      }
+
+      #result h3 {
+        font-size: 15px;
+        margin-bottom: 7px;
+      }
+
+      #result h4 {
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+
+      #result p {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .scale-container {
+        margin-top: 18px;
+      }
+
+      .scale-labels {
+        font-size: 10px;
+      }
+
+      .scale-bar {
+        height: 10px;
+      }
+
+      .scale-bar .indicator {
+        width: 7px;
+        height: 18px;
+        top: -4px;
+      }
+
+      .back-link {
+        padding: 7px 14px;
+        font-size: 13px;
+      }
+    }
+
+    /* Extra Small Mobile - 320px */
+    @media (max-width: 320px) {
+      body {
+        padding: 10px 5px;
+      }
+
+      .container {
+        padding: 20px 15px;
+        width: 98%;
+      }
+
+      h1 {
+        font-size: 18px;
+        margin-bottom: 14px;
+        line-height: 1.3;
+      }
+
+      h1 i {
+        font-size: 16px;
+        margin-right: 4px;
+      }
+
+      form label {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      form label i {
+        margin-right: 4px;
+        font-size: 12px;
+      }
+
+      form input {
+        padding: 7px 9px;
+        margin-bottom: 12px;
+        font-size: 12px;
+      }
+
+      button {
+        padding: 9px;
+        font-size: 13px;
+      }
+
+      button i {
+        font-size: 12px;
+      }
+
+      #result {
+        margin-top: 16px;
+        padding: 9px;
+        border-left-width: 3px;
+      }
+
+      #result h3 {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      #result h4 {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      #result p {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .scale-container {
+        margin-top: 16px;
+      }
+
+      .scale-labels {
+        font-size: 9px;
+        margin-bottom: 3px;
+      }
+
+      .scale-bar {
+        height: 9px;
+        border-radius: 5px;
+      }
+
+      .scale-bar .indicator {
+        width: 6px;
+        height: 16px;
+        top: -3px;
+        border-radius: 3px;
+      }
+
+      .scale-bar div:not(.indicator)::after {
+        font-size: 9px;
+        padding: 3px 6px;
+        border-radius: 4px;
+      }
+
+      .scale-bar div:not(.indicator)::before {
+        border-width: 4px;
+      }
+
+      .back-link {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      div[style*="margin-top: 30px"] {
+        margin-top: 20px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1><i class="fas fa-heartbeat" aria-hidden="true"></i> BMI Calculator</h1>
+
+    <form id="bmiForm" aria-describedby="formDesc">
+      <p id="formDesc" class="sr-only">Enter your weight in kilograms and height in centimeters to calculate your Body Mass Index.</p>
+
+      <label for="weight"><i class="fas fa-weight" aria-hidden="true"></i> Weight (kg):</label>
+      <input type="number" id="weight" aria-describedby="weightHelp" required>
+      <small id="weightHelp" class="sr-only">Enter your weight in kilograms.</small>
+
+      <label for="height"><i class="fas fa-ruler-vertical" aria-hidden="true"></i> Height (cm):</label>
+      <input type="number" id="height" aria-describedby="heightHelp" required>
+      <small id="heightHelp" class="sr-only">Enter your height in centimeters.</small>
+
+      <button type="submit"><i class="fas fa-calculator" aria-hidden="true"></i> Calculate BMI</button>
+    </form>
+
+    <section id="result" aria-live="polite" aria-atomic="true">
+      <!-- dynamic content -->
+    </section>
+
+    <section class="scale-container" role="region" aria-labelledby="bmiScaleLabel">
+      <h2 id="bmiScaleLabel" class="sr-only">BMI Scale Indicator</h2>
+
+      <div class="scale-labels">
+        <span>Underweight</span>
+        <span>Normal</span>
+        <span>Overweight</span>
+        <span>Obese</span>
+      </div>
+
+      <div class="scale-bar">
+        <div class="underweight" tabindex="0" data-tooltip="Underweight (BMI < 18.5)"></div>
+        <div class="normal" tabindex="0" data-tooltip="Normal (BMI 18.5–24.9)"></div>
+        <div class="overweight" tabindex="0" data-tooltip="Overweight (BMI 25–29.9)"></div>
+        <div class="obese" tabindex="0" data-tooltip="Obese (BMI 30+)"></div>
+        <div class="indicator" role="presentation"></div>
+      </div>
+    </section>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="nutrition.php" class="back-link">← Back to Nutrition & Diet</a>
+    </div>
+  </main>
+
+
+    <script>
+    document.getElementById('bmiForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const weight = parseFloat(document.getElementById('weight').value);
+      const heightCm = parseFloat(document.getElementById('height').value);
+
+      if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+        document.getElementById('result').innerHTML = '<p>Please enter valid numbers.</p>';
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmiRaw = weight / (heightM * heightM);
+      const bmi = parseFloat(bmiRaw.toFixed(2));
+      let category = '';
+      let goal = '';
+
+      if (bmi < 18.5) {
+        category = 'Underweight';
+        goal = 'gain';
+      } else if (bmi < 25) {
+        category = 'Normal weight';
+        goal = 'maintain';
+      } else if (bmi < 30) {
+        category = 'Overweight';
+        goal = 'loss';
+      } else {
+        category = 'Obese';
+        goal = 'loss';
+      }
+
+      const plans = {
+        maintain: `Breakfast: Oats with milk and banana<br>Lunch: Brown rice, vegetables, and paneer<br>Dinner: Chapati with dal and salad`,
+        loss: `Breakfast: Smoothie with spinach and apple<br>Lunch: Grilled chicken/tofu and salad<br>Dinner: Soup and brown rice`,
+        gain: `Breakfast: Peanut butter toast and milk<br>Lunch: Rice with dal and chicken curry<br>Dinner: Pasta and yogurt`
+      };
+
+      document.getElementById('result').innerHTML = `
+        <h3>Your BMI is <span id="bmiValue">0.00</span> (${category})</h3>
+        <h4>Suggested Meal Plan (${goal.toUpperCase()}):</h4>
+        <p>${plans[goal]}</p>
+      `;
+
+      animateBMI(bmi);
+      moveIndicator(bmi);
+    });
+
+    function animateBMI(target) {
+      const el = document.getElementById('bmiValue');
+      let current = 0;
+      const step = (target / 100).toFixed(4);
+
+      const timer = setInterval(() => {
+        current = parseFloat(current) + parseFloat(step);
+        if (current >= target) {
+          el.textContent = target.toFixed(2);
+          clearInterval(timer);
+        } else {
+          el.textContent = current.toFixed(2);
+        }
+      }, 10);
+    }
+
+    function moveIndicator(bmi) {
+      const bar = document.querySelector('.scale-bar');
+      const indicator = document.querySelector('.scale-bar .indicator');
+      const barWidth = bar.clientWidth;
+
+      const min = 10;
+      const max = 40;
+      let pos = ((bmi - min) / (max - min)) * barWidth;
+
+      if (pos < 0) pos = 0;
+      if (pos > barWidth - 10) pos = barWidth - 10;
+
+      indicator.style.left = `${pos}px`;
+    }
+  </script>
+</body>
+</html>

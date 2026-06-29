@@ -1,0 +1,2199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #0a0a0a;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+
+/* Hero Section  applies for the whole hero section
+class used is .hero h1 is transform ur bbody
+p join fit lab
+and button ct abutton*/
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(28, 28, 28, 0.8), rgba(15, 15, 35, 0.85)),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    
+}
+
+.hero-content h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-content p {
+    font-size: 24px;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+
+/*animation: fadeInUp 1s ease; triggers a smooth entry animation (defined later).
+
+Result: The main heading fades in while sliding slightly upward.*/
+
+.cta-btn {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: #fff;
+    padding: 20px 48px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+/*translateY(-3px) lifts the button slightly upward.
+box-shadow adds a glowing drop shadow in orange tone.Together, they
+ make the button look interactive and clickable.*/
+
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 68, 68, 0.5);
+}
+
+/*gives the feect of text coming down when we refresh the page*/
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*-------- Section Styles---------
+.about-card { flex: 0 1 calc(33.33% - 32px); background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); text-align: center; transition: all 0.3s ease; min-height: 300px; } .about-card:hover { transform: translateY(-10px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);}
+ */
+section {
+    padding: 96px 32px;
+    
+}
+/*
+
+. Section Header Pattern (Lines 95-153)
+Consistent styling for all section titles
+48px heading with orange underline effect
+Underline animation: Created with ::after pseudo-element
+Paragraph hover: Text turns orange with glow effect
+Transforms: Scale effect on hover (1.03)
+4. About Section (Lines 162-255)
+Background: Light peach #fef5f0
+Flexbox layout: 3 columns (33.33% each)
+Card styling:
+White background with shadow
+16px border radius
+Glowing gradient border on hover (using ::after pseudo-element)
+Hover effect: Lifts 10px, scales 1.04, shadow glows orange
+Icons: 50px size, orange color (#ff6b6b)
+*/
+/*from the top margin it takes 64px u can adjust it however we wanr*/
+.section-header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+/*this section header acts for all the webpage*/
+
+.section-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: relative;
+    display: inline-block;
+    text-transform: uppercase;
+    font-weight: bolder;
+}
+/*FOR UNDERLINE ORANGE EFFECT*/
+
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 4px;
+    background: linear-gradient(90deg, #ff4444, #cc0000);
+    bottom: -10px;
+    left: 20%;
+}
+
+
+/*effect for paragrpah that comes with hover effect*/
+/*this is main becuase it effects for all*/
+.section-header p {
+    font-size: 25px;
+    color: #595252;
+    margin-top: 24px;
+    text-align: center;
+    max-width: 700px;
+     margin-left: auto;
+    margin-right: auto;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.6px;
+    line-height: 1.7;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.section-header p:hover {
+    color: #ff6b6b;
+    text-shadow: 0 0 8px rgba(255, 107, 107, 0.6);
+    transform: scale(1.03);
+}
+
+
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* About Section */
+#about {
+    background: #fef5f0;
+}
+
+.about-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 42px;
+}
+
+.about-card {
+    flex: 0 1 calc(33.33% - 32px);
+    background: #fff;
+    color: #333;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+}
+
+/* Glowing gradient border effect */
+.about-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, #ff6b6b, #ff914d);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 2px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.about-card:hover::after {
+    opacity: 1;
+}
+
+/* Hover effect: lift + glow */
+.about-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(255, 107, 107, 0.25);
+}
+
+/* Headings inside cards */
+.about-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff6b6b;
+    margin-bottom: 16px;
+    transition: color 0.3s ease;
+}
+
+/* Paragraph text */
+.about-card p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.7;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+}
+
+/* Text glow on hover turns the text orange into white */
+.about-card:hover h3 {
+    color: #ff914d;
+    text-shadow: 0 0 10px rgba(255, 145, 77, 0.8);
+}
+
+.about-card:hover p {
+    color: #333;
+}
+
+.about-card i {
+    font-size: 50px;
+    color: #ff6b6b;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+
+.about-card:hover i {
+    color: #ff914d;
+    transform: scale(1.1);
+}
+
+
+
+/* Workout Section */
+#workout {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+#workout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 68, 68, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#workout .container {
+    position: relative;
+    z-index: 1;
+}
+
+#workout .section-header h2,
+#workout .section-header p {
+    color: #fff;
+}
+
+#workout .section-header h2 {
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+#workout .section-header p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.workout-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.workout-card {
+    flex: 0 1 calc(50% - 16px);
+    min-height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+}
+
+.workout-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(28, 28, 28, 0.4) 0%, rgba(0, 0, 0, 0.75) 100%);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.workout-card:hover::before {
+    background: linear-gradient(180deg, rgba(28, 28, 28, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.workout-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 68, 68, 0.15);
+    border-color: #ff4444;
+}
+
+.workout-card-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.workout-card i {
+    font-size: 48px;
+    color: #ff4444;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.workout-card:hover i {
+    transform: scale(1.05);
+    color: #ff6666;
+}
+
+.workout-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+
+.workout-card p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.workout-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.workout-card:hover .badge {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.workout-btn {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    color: #fff;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 10px rgba(255, 68, 68, 0.25);
+    display: inline-block;
+    text-decoration: none;
+    width: auto;
+    max-width: fit-content;
+}
+
+.workout-btn:hover {
+    background: linear-gradient(135deg, #ff6666, #ff4444);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 68, 68, 0.35);
+}
+
+.yoga-bg {
+    background: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800') center/cover;
+}
+
+.strength-bg {
+    background: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800') center/cover;
+}
+
+.cardio-bg {
+    background: url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800') center/cover;
+}
+
+.dance-bg {
+    background: url('https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=800') center/cover;
+}
+
+/* Nutrition Section */
+#nutrition {
+    background: #fdfaf8;
+}
+
+.nutrition-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nutrition-card {
+    flex: 0 1 calc(50% - 12px);
+    background: #fff;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    border-top: 3px solid #ff4444;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nutrition-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 68, 68, 0.15);
+    border-top-color: #ff6666;
+}
+
+.nutrition-card i {
+    font-size: 36px;
+    color: #ff4444;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+}
+
+.nutrition-card:hover i {
+    color: #ff6666;
+    transform: scale(1.1);
+}
+
+.nutrition-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #333;
+}
+
+.nutrition-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.nutrition-card ul {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.nutrition-card li {
+    padding: 6px 0;
+    padding-left: 28px;
+    position: relative;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.nutrition-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #ff4444;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+
+/* Trainer Section - Professional Black Background */
+#trainer {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle Glow Effects for Professional Look */
+#trainer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 15% 30%, rgba(255, 68, 68, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 70%, rgba(255, 107, 107, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#trainer .container {
+    position: relative;
+    z-index: 1;
+}
+
+#trainer .section-header h2,
+#trainer .section-header p {
+    color: #fff;
+}
+
+#trainer .section-header h2 {
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+#trainer .section-header p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.trainer-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 32px;
+}
+
+.trainer-card {
+    flex: 0 1 calc(33.33% - 32px);
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.8) 0%, rgba(20, 20, 20, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    padding: 32px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(255, 68, 68, 0.2);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.trainer-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 68, 68, 0.4);
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 68, 68, 0.3);
+}
+
+.trainer-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    border: 4px solid #ff4444;
+    object-fit: cover;
+    box-shadow: 
+        0 0 20px rgba(255, 68, 68, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.trainer-card:hover .trainer-img {
+    border-color: #ff5555;
+    box-shadow: 
+        0 0 15px rgba(255, 68, 68, 0.3),
+        0 8px 20px rgba(0, 0, 0, 0.5);
+    transform: scale(1.03);
+}
+
+.trainer-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.trainer-card:hover h3 {
+    color: #ff5555;
+}
+
+.specialization {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 16px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.trainer-card p:not(.specialization) {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+.trainer-social {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.trainer-social a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 20px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.trainer-social a:hover {
+    color: #ff4444;
+    background: rgba(255, 68, 68, 0.08);
+    border-color: rgba(255, 68, 68, 0.2);
+    transform: scale(1.1);
+}
+
+/* Blog Section */
+#blog {
+    background: #f8f8f8;
+}
+
+.blog-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-card {
+    flex: 0 1 calc(33.33% - 24px);
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(255, 107, 107, 0.12);
+    border-color: rgba(255, 107, 107, 0.15);
+}
+
+.blog-img-container {
+    overflow: hidden;
+    position: relative;
+    height: 240px;
+}
+
+.blog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-img {
+    transform: scale(1.08);
+}
+
+.blog-category {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 1;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.blog-content {
+    padding: 28px;
+}
+
+.blog-content h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    color: #333;
+    font-weight: 600;
+}
+
+.blog-excerpt {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.blog-meta {
+    display: flex;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.blog-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+}
+
+.blog-author strong {
+    display: block;
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+}
+
+.blog-date {
+    color: #999;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.blog-read-more {
+    display: inline-block;
+    margin-top: 16px;
+    color: #ff6b6b;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.blog-read-more::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #ff6b6b;
+    transition: width 0.3s ease;
+}
+
+.blog-read-more:hover {
+    color: #6bc1ff;
+    transform: translateX(5px);
+}
+
+.blog-read-more:hover::after {
+    width: 100%;
+}
+
+/* Contact Section */
+#contact {
+    background: #1c1c1c;
+    color: #fff;
+}
+
+#contact .section-header h2,
+#contact .section-header p {
+    color: #fff;
+}
+
+.contact-container {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+
+.contact-form, .contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #ff6b6b;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.contact-form button {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: #fff;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: linear-gradient(135deg, #ee5a6f, #ff6b6b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.contact-info-item i {
+    font-size: 30px;
+    color: #ff6b6b;
+}
+
+/* Footer */
+footer {
+    background: #1c1c1c;
+    color: #fff;
+    padding: 64px 32px 32px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 48px;
+    max-width: 1400px;
+    margin: 0 auto 48px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    margin-bottom: 24px;
+    color: #ff6b6b;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 16px;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #ff6b6b;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #999;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 48px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+    color: #ff6b6b;
+}
+
+.modal h2 {
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 24px;
+    color: #333;
+}
+
+.modal .calc-input input {
+    color: #333;
+    background: #f9f9f9;
+    border: 2px solid #ddd;
+}
+
+.modal .calc-input input::placeholder {
+    color: #999;
+}
+
+.modal .calc-input input:focus {
+    border-color: #ff6b6b;
+    background: #fff;
+}
+
+/* Responsive Design */
+
+/* Ensure hamburger is hidden on large screens - header.php handles all navigation responsive behavior */
+@media (min-width: 1025px) {
+    .hamburger {
+        display: none !important;
+    }
+    
+    .nav-links {
+        display: flex !important;
+        position: static !important;
+        flex-direction: row !important;
+        background: none !important;
+        width: auto !important;
+        padding: 0 !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-card,
+    .trainer-card {
+        flex: 0 1 calc(50% - 32px);
+    }
+
+    .nutrition-card {
+        flex: 0 1 calc(50% - 12px);
+    }
+
+    .workout-cards {
+        gap: 24px;
+    }
+
+    .workout-card {
+        flex: 0 1 calc(50% - 12px);
+        min-height: 420px;
+    }
+
+    .workout-card i {
+        font-size: 48px;
+    }
+
+    .workout-card h3 {
+        font-size: 24px;
+    }
+
+    .blog-card {
+        flex: 0 1 calc(50% - 16px);
+    }
+
+    .blog-img-container {
+        height: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Hamburger and nav-links styles moved to header.php to avoid conflicts */
+    
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    .section-header h2 {
+        font-size: 36px;
+    }
+
+    .about-card,
+    .trainer-card,
+    .blog-card,
+    .nutrition-card {
+        flex: 0 1 100%;
+    }
+
+    .workout-cards {
+        gap: 20px;
+    }
+
+    .workout-card {
+        flex: 0 1 100%;
+        min-height: 380px;
+    }
+
+    .workout-card i {
+        font-size: 44px;
+    }
+
+    .workout-card h3 {
+        font-size: 24px;
+    }
+
+    .workout-card-content {
+        padding: 28px;
+    }
+
+    .blog-cards {
+        gap: 20px;
+    }
+
+    .blog-img-container {
+        height: 200px;
+    }
+
+    .blog-content {
+        padding: 24px;
+    }
+
+    .blog-content h3 {
+        font-size: 18px;
+    }
+
+    .blog-excerpt {
+        font-size: 14px;
+    }
+
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .calculator {
+        padding: 32px 24px;
+    }
+}
+
+/* ========== RESPONSIVE FOR SMALL MOBILE DEVICES (425px and below) ========== */
+@media (max-width: 425px) {
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        padding: 20px 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        margin-bottom: 16px;
+        line-height: 1.2;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        margin-bottom: 28px;
+        line-height: 1.5;
+    }
+
+    .cta-btn {
+        padding: 12px 24px;
+        font-size: 13px;
+        border-radius: 25px;
+        max-width: 90%;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.3;
+    }
+
+    /* Section Styles */
+    section {
+        padding: 56px 20px;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .section-header h2::after {
+        width: 50%;
+        height: 3px;
+        bottom: -8px;
+        left: 25%;
+    }
+
+    .section-header p {
+        font-size: 16px;
+        margin-top: 16px;
+        line-height: 1.6;
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    /* About Cards */
+    .about-cards {
+        gap: 24px;
+    }
+
+    .about-card {
+        padding: 28px 20px;
+        min-height: auto;
+    }
+
+    .about-card i {
+        font-size: 40px;
+        margin-bottom: 16px;
+    }
+
+    .about-card h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .about-card p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Workout Cards */
+    .workout-cards {
+        gap: 16px;
+    }
+
+    .workout-card {
+        min-height: 320px;
+    }
+
+    .workout-card-content {
+        padding: 20px;
+    }
+
+    .workout-card i {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .workout-card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .workout-card p {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .workout-badges {
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    .workout-btn {
+        padding: 8px 14px;
+        font-size: 10px;
+    }
+
+    /* Nutrition Cards */
+    .nutrition-cards {
+        gap: 16px;
+    }
+
+    .nutrition-card {
+        padding: 24px 18px;
+    }
+
+    .nutrition-card i {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .nutrition-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .nutrition-card p {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .nutrition-card li {
+        font-size: 13px;
+        padding: 5px 0;
+        padding-left: 24px;
+    }
+
+    .nutrition-card li::before {
+        font-size: 14px;
+    }
+
+    /* Trainer Cards */
+    .trainer-cards {
+        gap: 24px;
+    }
+
+    .trainer-card {
+        padding: 24px 18px;
+    }
+
+    .trainer-img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 16px;
+    }
+
+    .trainer-card h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .specialization {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .trainer-card p:not(.specialization) {
+        font-size: 13px;
+    }
+
+    .trainer-social {
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .trainer-social a {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    /* Blog Cards */
+    .blog-cards {
+        gap: 20px;
+    }
+
+    .blog-img-container {
+        height: 180px;
+    }
+
+    .blog-content {
+        padding: 20px;
+    }
+
+    .blog-content h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .blog-excerpt {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .blog-category {
+        top: 12px;
+        left: 12px;
+        padding: 5px 12px;
+        font-size: 10px;
+    }
+
+    .author-img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .blog-author strong {
+        font-size: 13px;
+    }
+
+    .blog-date {
+        font-size: 12px;
+    }
+
+    .blog-read-more {
+        font-size: 14px;
+    }
+
+    /* Contact Section */
+    .contact-container {
+        gap: 32px;
+    }
+
+    .contact-form,
+    .contact-info {
+        min-width: 100%;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 14px;
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .contact-form textarea {
+        min-height: 120px;
+    }
+
+    .contact-form button {
+        padding: 14px 36px;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .contact-info-item {
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .contact-info-item i {
+        font-size: 24px;
+    }
+
+    .contact-info-item strong {
+        font-size: 15px;
+    }
+
+    .contact-info-item p {
+        font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-content {
+        padding: 32px 24px;
+        width: 95%;
+    }
+
+    .modal h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .modal .calc-input input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .modal-close {
+        font-size: 24px;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* ========== RESPONSIVE FOR EXTRA SMALL MOBILE (375px and below) ========== */
+@media (max-width: 375px) {
+    /* Hero Section */
+    .hero {
+        padding: 16px 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+        margin-bottom: 14px;
+        line-height: 1.1;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        margin-bottom: 24px;
+        line-height: 1.4;
+    }
+
+    .cta-btn {
+        padding: 10px 20px;
+        font-size: 11px;
+        border-radius: 20px;
+        max-width: 85%;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.2;
+        word-wrap: break-word;
+    }
+
+    /* Section Styles */
+    section {
+        padding: 48px 16px;
+    }
+
+    .section-header {
+        margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .section-header h2::after {
+        width: 40%;
+        height: 2px;
+        bottom: -6px;
+        left: 30%;
+    }
+
+    .section-header p {
+        font-size: 14px;
+        margin-top: 14px;
+        line-height: 1.5;
+        padding: 0 8px;
+    }
+
+    /* About Cards */
+    .about-cards {
+        gap: 20px;
+    }
+
+    .about-card {
+        padding: 24px 16px;
+    }
+
+    .about-card i {
+        font-size: 36px;
+        margin-bottom: 14px;
+    }
+
+    .about-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .about-card p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    /* Workout Cards */
+    .workout-cards {
+        gap: 14px;
+    }
+
+    .workout-card {
+        min-height: 300px;
+    }
+
+    .workout-card-content {
+        padding: 18px;
+    }
+
+    .workout-card i {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .workout-card h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .workout-card p {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .workout-badges {
+        gap: 5px;
+        margin-bottom: 14px;
+    }
+
+    .badge {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    .workout-btn {
+        padding: 7px 12px;
+        font-size: 9px;
+    }
+
+    /* Nutrition Cards */
+    .nutrition-cards {
+        gap: 14px;
+    }
+
+    .nutrition-card {
+        padding: 20px 16px;
+    }
+
+    .nutrition-card i {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .nutrition-card h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .nutrition-card p {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .nutrition-card li {
+        font-size: 12px;
+        padding: 4px 0;
+        padding-left: 22px;
+    }
+
+    .nutrition-card li::before {
+        font-size: 13px;
+    }
+
+    /* Trainer Cards */
+    .trainer-cards {
+        gap: 20px;
+    }
+
+    .trainer-card {
+        padding: 20px 16px;
+    }
+
+    .trainer-img {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 14px;
+    }
+
+    .trainer-card h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .specialization {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .trainer-card p:not(.specialization) {
+        font-size: 12px;
+    }
+
+    .trainer-social {
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .trainer-social a {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    /* Blog Cards */
+    .blog-cards {
+        gap: 16px;
+    }
+
+    .blog-img-container {
+        height: 160px;
+    }
+
+    .blog-content {
+        padding: 18px;
+    }
+
+    .blog-content h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .blog-excerpt {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .blog-category {
+        top: 10px;
+        left: 10px;
+        padding: 4px 10px;
+        font-size: 9px;
+    }
+
+    .author-img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .blog-author strong {
+        font-size: 12px;
+    }
+
+    .blog-date {
+        font-size: 11px;
+    }
+
+    .blog-read-more {
+        font-size: 13px;
+    }
+
+    /* Contact Section */
+    .contact-container {
+        gap: 28px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 12px;
+        margin-bottom: 16px;
+        font-size: 13px;
+    }
+
+    .contact-form textarea {
+        min-height: 100px;
+    }
+
+    .contact-form button {
+        padding: 12px 32px;
+        font-size: 13px;
+    }
+
+    .contact-info-item {
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .contact-info-item i {
+        font-size: 22px;
+    }
+
+    .contact-info-item strong {
+        font-size: 14px;
+    }
+
+    .contact-info-item p {
+        font-size: 12px;
+    }
+
+    /* Modal */
+    .modal-content {
+        padding: 28px 20px;
+        width: 96%;
+    }
+
+    .modal h2 {
+        font-size: 20px;
+        margin-bottom: 18px;
+    }
+
+    .modal .calc-input input {
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    .modal-close {
+        font-size: 22px;
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* ========== CRITICAL: RESPONSIVE FOR VERY SMALL MOBILE (320px and below) ========== */
+@media (max-width: 320px) {
+    /* Prevent horizontal overflow */
+    body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    /* Hero Section - Ultra compact */
+    .hero {
+        padding: 12px 10px;
+        min-height: 100vh;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+        margin-bottom: 12px;
+        line-height: 1.1;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        margin-bottom: 20px;
+        line-height: 1.3;
+        word-wrap: break-word;
+    }
+
+    .cta-btn {
+        padding: 10px 20px;
+        font-size: 10px;
+        border-radius: 18px;
+        width: auto;
+        max-width: 85%;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.3;
+        word-wrap: break-word;
+        display: inline-block;
+    }
+
+    /* Section Styles - Minimal padding */
+    section {
+        padding: 40px 12px;
+    }
+
+    .container {
+        padding: 0 8px;
+    }
+
+    .section-header {
+        margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+        margin-bottom: 8px;
+        word-wrap: break-word;
+    }
+
+    .section-header h2::after {
+        width: 35%;
+        height: 2px;
+        bottom: -5px;
+        left: 32.5%;
+    }
+
+    .section-header p {
+        font-size: 13px;
+        margin-top: 12px;
+        line-height: 1.4;
+        padding: 0 5px;
+        word-wrap: break-word;
+    }
+
+    /* About Cards - Compact */
+    .about-cards {
+        gap: 16px;
+    }
+
+    .about-card {
+        padding: 20px 14px;
+        min-height: auto;
+    }
+
+    .about-card i {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .about-card h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+        word-wrap: break-word;
+    }
+
+    .about-card p {
+        font-size: 12px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
+
+    /* Workout Cards - Compact */
+    .workout-cards {
+        gap: 12px;
+    }
+
+    .workout-card {
+        min-height: 280px;
+    }
+
+    .workout-card-content {
+        padding: 16px;
+    }
+
+    .workout-card i {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .workout-card h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+        word-wrap: break-word;
+    }
+
+    .workout-card p {
+        font-size: 11px;
+        margin-bottom: 12px;
+        line-height: 1.3;
+        word-wrap: break-word;
+    }
+
+    .workout-badges {
+        gap: 4px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        padding: 3px 7px;
+        font-size: 8px;
+        white-space: nowrap;
+    }
+
+    .workout-btn {
+        padding: 6px 10px;
+        font-size: 8px;
+        border-radius: 15px;
+    }
+
+    /* Nutrition Cards - Compact */
+    .nutrition-cards {
+        gap: 12px;
+    }
+
+    .nutrition-card {
+        padding: 18px 14px;
+    }
+
+    .nutrition-card i {
+        font-size: 26px;
+        margin-bottom: 8px;
+    }
+
+    .nutrition-card h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+        word-wrap: break-word;
+    }
+
+    .nutrition-card p {
+        font-size: 11px;
+        margin-bottom: 12px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
+
+    .nutrition-card ul {
+        margin: 16px 0;
+    }
+
+    .nutrition-card li {
+        font-size: 11px;
+        padding: 3px 0;
+        padding-left: 20px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
+
+    .nutrition-card li::before {
+        font-size: 12px;
+        left: 0;
+    }
+
+    /* Trainer Cards - Compact */
+    .trainer-cards {
+        gap: 16px;
+    }
+
+    .trainer-card {
+        padding: 18px 14px;
+    }
+
+    .trainer-img {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 12px;
+        border-width: 3px;
+    }
+
+    .trainer-card h3 {
+        font-size: 16px;
+        margin-bottom: 5px;
+        word-wrap: break-word;
+    }
+
+    .specialization {
+        font-size: 12px;
+        margin-bottom: 8px;
+        word-wrap: break-word;
+    }
+
+    .trainer-card p:not(.specialization) {
+        font-size: 11px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
+
+    .trainer-social {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .trainer-social a {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    /* Blog Cards - Compact */
+    .blog-cards {
+        gap: 14px;
+    }
+
+    .blog-img-container {
+        height: 140px;
+    }
+
+    .blog-content {
+        padding: 16px;
+    }
+
+    .blog-content h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+        line-height: 1.3;
+        word-wrap: break-word;
+    }
+
+    .blog-excerpt {
+        font-size: 11px;
+        margin-bottom: 12px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
+
+    .blog-category {
+        top: 8px;
+        left: 8px;
+        padding: 3px 8px;
+        font-size: 8px;
+    }
+
+    .blog-meta {
+        padding-top: 12px;
+    }
+
+    .author-img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .blog-author {
+        gap: 10px;
+    }
+
+    .blog-author strong {
+        font-size: 11px;
+    }
+
+    .blog-date {
+        font-size: 10px;
+    }
+
+    .blog-read-more {
+        font-size: 12px;
+        margin-top: 12px;
+    }
+
+    /* Contact Section - Compact */
+    .contact-container {
+        gap: 24px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px;
+        margin-bottom: 14px;
+        font-size: 12px;
+    }
+
+    .contact-form textarea {
+        min-height: 90px;
+    }
+
+    .contact-form button {
+        padding: 11px 28px;
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .contact-info-item {
+        gap: 12px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+    }
+
+    .contact-info-item i {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .contact-info-item div {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-info-item strong {
+        font-size: 13px;
+        word-wrap: break-word;
+    }
+
+    .contact-info-item p {
+        font-size: 11px;
+        line-height: 1.4;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    /* Modal - Compact */
+    .modal-content {
+        padding: 24px 16px;
+        width: 98%;
+        max-width: 300px;
+    }
+
+    .modal h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+        word-wrap: break-word;
+    }
+
+    .modal .calc-input input {
+        padding: 10px;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .modal .calc-btn {
+        padding: 10px 20px;
+        font-size: 12px;
+    }
+
+    .modal-close {
+        font-size: 20px;
+        top: 10px;
+        right: 10px;
+    }
+
+    /* Ensure no element causes horizontal overflow */
+    * {
+        max-width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Stay Hydrated</title>
+  <link rel="stylesheet" href="style1.css">
+  <style>
+    .back-link {
+    display: inline-block;
+    background-color: #1a1a1a;
+    color: #FFA500;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1rem;
+    margin-left: 40px; /* space between buttons */
+  }
+
+  .back-link:hover {
+    background: #FFA500;
+    color: #000;
+  }
+
+  .link-group {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> Stay Hydrated</h1>
+
+    <img src="images/hydration.jpeg" alt="Glass of water" class="tip-img">
+
+    <p>
+      Staying hydrated is essential for every system in your body. Water helps regulate your temperature, aids digestion, supports brain function, and boosts energy.
+    </p>
+
+    <p>
+      Aim for at least <strong>8 cups (2 liters)</strong> of water daily. Increase your intake during hot weather or physical activity. Fruits like watermelon and oranges also help with hydration.
+    </p>
+
+    <!-- ✅ Embedded YouTube Video -->
+    <div class="video-container">
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/9iMGFqMmUFs"
+              title="Hydration Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <!-- ✅ Navigation Buttons -->
+    <div class="nav-buttons">
+      <a href="tip_variety.html" class="nav-btn" aria-label="View the previous tip about variety">← Previous Tip</a>
+      <a href="tip_sugar.html" class="nav-btn" aria-label="View the next tip about sugar">Next Tip →</a>
+    </div>
+
+    <div class="link-group">
+      <a href="nutrition.php" class="back-link" aria-label="Go back to all nutrition tips">← Back to All Tips</a>
+    </div>
+  </div>
+</body>
+</html>

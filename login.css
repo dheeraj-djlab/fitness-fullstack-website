@@ -1,0 +1,580 @@
+/* ===================================
+   FIT LAB - Login Page Styles (Black Theme)
+   =================================== */
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Prevent any cursor inheritance issues */
+input, textarea, select {
+    cursor: text !important;
+}
+
+/* Exception for buttons and checkboxes */
+button, input[type="submit"], input[type="button"], input[type="checkbox"] {
+    cursor: pointer !important;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #000000; /* Black background */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ===================================
+   Login Container
+   =================================== */
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ===================================
+   Left Side - Branding & Features
+   =================================== */
+.login-left {
+    flex: 1;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200') center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+}
+
+.brand-overlay {
+    text-align: center;
+    max-width: 600px;
+}
+
+/* Brand Logo */
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.brand-logo i {
+    font-size: 40px;
+    color: #ff4444;
+}
+
+.brand-logo h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+.brand-overlay h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.brand-overlay > p {
+    font-size: 18px;
+    color: #cccccc;
+    margin-bottom: 50px;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* Features List */
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 40px 30px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 16px;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateX(10px);
+}
+
+.feature-item i {
+    font-size: 20px;
+    color: #ff4444;
+}
+
+/* ===================================
+   Right Side - Login Form
+   =================================== */
+.login-right {
+    flex: 1;
+    background: #000000; /* fully black background */
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+}
+
+/* Back to Home Button */
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ff4444;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.back-home:hover {
+    gap: 12px;
+    color: #ff6666;
+}
+
+.back-home i {
+    font-size: 12px;
+}
+
+/* Form Header */
+.form-header {
+    margin-bottom: 40px;
+}
+
+.form-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.form-header p {
+    font-size: 15px;
+    color: #aaaaaa;
+    font-weight: 300;
+}
+
+/* Form Styles */
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #dddddd;
+    margin-bottom: 8px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    color: #777777;
+    font-size: 14px;
+    transition: color 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+    display: inline-block;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 14px 45px;
+    background: #111111;
+    border: 2px solid #222222;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    cursor: text !important;
+    position: relative;
+    z-index: 1;
+    background-clip: padding-box;
+}
+
+/* Ensure text cursor for input fields */
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    cursor: text !important;
+}
+
+.input-with-icon input:focus {
+    outline: none;
+    border-color: #ff4444;
+    background: #1a1a1a;
+}
+
+.input-with-icon input:focus ~ i {
+    color: #ff4444;
+}
+
+.input-with-icon input::placeholder {
+    color: #777777;
+}
+
+/* Password Toggle Icon */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    left: auto;
+    cursor: pointer;
+    color: #777777;
+    transition: color 0.3s ease;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.toggle-password:hover {
+    color: #ff4444;
+}
+
+/* Form Options */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Remember Me Checkbox */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #cccccc;
+    cursor: pointer;
+    position: relative;
+    padding-left: 30px;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #111111;
+    border: 2px solid #222222;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container:hover .checkmark {
+    border-color: #ff4444;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #ff4444;
+    border-color: #ff4444;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Forgot Password */
+.forgot-password {
+    color: #ff4444;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #ff6666;
+    text-decoration: underline;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #222222;
+}
+
+.divider span {
+    padding: 0 15px;
+    color: #777777;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Social Login */
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.social-btn {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #222222;
+    border-radius: 10px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.2);
+}
+
+.google-btn:hover {
+    border-color: #4285F4;
+    color: #4285F4;
+}
+
+.facebook-btn:hover {
+    border-color: #1877F2;
+    color: #1877F2;
+}
+
+/* Signup Link */
+.signup-link {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #999999;
+}
+
+.signup-link a {
+    color: #ff4444;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.signup-link a:hover {
+    color: #ff6666;
+    text-decoration: underline;
+}
+
+/* Success Message */
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeInUp 0.6s ease;
+}
+
+.success-message i {
+    font-size: 80px;
+    color: #44ff44;
+    margin-bottom: 20px;
+    animation: scaleIn 0.5s ease;
+}
+
+.success-message p {
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* ===================================
+   Animations
+   =================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+@media (max-width: 1024px) {
+    .login-left {
+        display: none;
+    }
+    
+    .login-right {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .login-right {
+        padding: 30px 15px;
+    }
+    
+    .form-header h2 {
+        font-size: 26px;
+    }
+    
+    .form-header p {
+        font-size: 14px;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .input-with-icon input {
+        padding: 12px 40px;
+        font-size: 13px;
+    }
+    
+    .login-btn {
+        padding: 14px;
+        font-size: 15px;
+    }
+    
+    .form-header h2 {
+        font-size: 24px;
+    }
+    
+    .brand-logo h1 {
+        font-size: 28px;
+    }
+    
+    .brand-overlay h2 {
+        font-size: 32px;
+    }
+}
+
+/* ===================================
+   Custom Scrollbar
+   =================================== */
+.login-right::-webkit-scrollbar {
+    width: 8px;
+}
+
+.login-right::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+.login-right::-webkit-scrollbar-thumb {
+    background: #ff4444;
+    border-radius: 4px;
+}
+
+.login-right::-webkit-scrollbar-thumb:hover {
+    background: #ff6666;
+}

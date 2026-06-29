@@ -1,0 +1,638 @@
+/* Chinmayee - zumbaStyle.css */
+
+/* ===== Zumba Page Dark Theme Styling ===== */
+body {
+  background-color: #0d0d0d;
+  color: #e0e0e0;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  line-height: 1.6;
+}
+
+a {
+  color: #ff6b35;
+  text-decoration: none;
+}
+
+/* ===== Zumba Hero Styling ===== */
+.zumba-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 1rem;
+  background: linear-gradient(135deg, #121212, #1f1f1f);
+  border-bottom: 3px solid #ff6b35;
+  overflow: hidden; /* ensures animation doesn’t overflow */
+}
+
+.hero-content {
+  margin-top: 100px;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.zumba-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #ff6b35;
+  margin: 0;
+  text-shadow: 2px 2px 10px rgba(255, 107, 53, 0.4);
+}
+
+.zumba-hero p {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* ===== Fade Up Animation ===== */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sections */
+.zumba-content h2,
+.zumba-about,
+.zumba-content,
+.zumba-videos,
+.zumba-instructor,
+.zumba-schedule {
+  padding: 3rem 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Section Headings */
+.zumba-content h2,
+.zumba-about h2,
+.zumba-videos h2,
+.zumba-instructor h2,
+.zumba-schedule h2 {
+  text-align: center;
+  color: #ffffff; /* White heading */
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+/* Content Cards */
+/* Zumba Content Section */
+.zumba-content {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  flex-direction: row; /* keep cards in a row */
+}
+
+/* Heading on top */
+.zumba-content h2 {
+  width: 100%; /* full width */
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+
+.zumba-card {
+  background: linear-gradient(145deg, #1a1a1a, #222);
+  padding: 1.5rem;
+  border-radius: 15px;
+  width: 320px;
+  color: #e0e0e0;
+  box-shadow: 0 0px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.zumba-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 0px 25px rgba(255, 107, 53, 0.6);
+}
+
+.zumba-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+/* Video Grid */
+.video-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.video-grid iframe {
+  border-radius: 12px;
+  box-shadow: 0 0px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-grid iframe:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0px 20px rgba(255, 107, 53, 0.5);
+}
+
+/* Instructor Cards */
+.zumba-instructor h2 {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2rem; /* ensures space between heading and cards */
+}
+
+.zumba-instructor {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  flex-direction: row;
+  padding: 3rem 1rem;
+}
+
+.instructor-card {
+  background: linear-gradient(145deg, #1a1a1a, #222);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column; /* Image on top, bio below */
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  width: 300px;
+  flex: 1 1 280px; /* flex-grow | flex-shrink | flex-basis */
+  max-width: 300px;
+  box-shadow: 0 0px 8px rgba(255, 107, 53, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.instructor-card:hover {
+  box-shadow: 0 0px 30px rgba(255, 107, 53, 0.4);
+}
+
+.instructor-card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff6b35; /* Accent border */
+}
+
+.instructor-card .bio h3 {
+  margin: 0.5rem 0 0.3rem 0;
+  color: #ffffff; /* White name */
+}
+
+.instructor-card .bio p {
+  font-size: 0.95rem;
+  color: #ccc;
+  text-align: center;
+}
+
+/* Table Styling */
+.zumba-schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.zumba-schedule th,
+.zumba-schedule td {
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+.zumba-schedule th {
+  background-color: #1a1a1a;
+  color: #ff6b35;
+}
+
+.zumba-schedule tr:hover {
+  background-color: #222;
+}
+
+/* Hero Stats - Simple */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 107, 53, 0.1);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+
+.stat-box i {
+  font-size: 2rem;
+  color: #ff6b35;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+/* Benefits List Icons */
+.zumba-card ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+}
+
+.zumba-card ul li i {
+  color: #ff6b35;
+  font-size: 0.9rem;
+}
+
+/* Class Levels - Simple */
+.class-levels {
+  padding: 3rem 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.class-levels h2 {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.levels-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.level-box {
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 280px;
+  text-align: center;
+}
+
+.level-box.beginner {
+  border-left: 4px solid #4caf50;
+}
+
+.level-box.intermediate {
+  border-left: 4px solid #ff9800;
+}
+
+.level-box.advanced {
+  border-left: 4px solid #ff6b35;
+}
+
+.level-box i {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.level-box.beginner i {
+  color: #4caf50;
+}
+
+.level-box.intermediate i {
+  color: #ff9800;
+}
+
+.level-box.advanced i {
+  color: #ff6b35;
+}
+
+.level-box h3 {
+  color: #ffffff;
+  margin-bottom: 0.8rem;
+}
+
+.level-box p {
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* What to Expect - Simple */
+.what-expect {
+  padding: 3rem 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.what-expect h2 {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.expect-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.expect-box {
+  background: #1a1a1a;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 240px;
+  text-align: center;
+}
+
+.expect-box .number {
+  width: 50px;
+  height: 50px;
+  background: #ff6b35;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 auto 1rem;
+}
+
+.expect-box h3 {
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.expect-box p {
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* Schedule Badges */
+.badge {
+  padding: 0.3rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge.beginner {
+  background: #4caf50;
+  color: #1a1a1a;
+}
+
+.badge.intermediate,
+.badge.advanced {
+  background: #ff9800; /* Keeps original background */
+  color: #1a1a1a; /* Use a dark color from your theme */
+}
+
+/* You must re-define the advanced background color */
+.badge.advanced {
+  background: #ff6b35;
+  color: #1a1a1a;
+}
+
+/* Testimonials - Simple */
+.testimonials {
+  padding: 3rem 1rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.testimonials h2 {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.testimonial-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.testimonial-box {
+  background: #1a1a1a;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 320px;
+  border-left: 3px solid #ff6b35;
+}
+
+.testimonial-box .stars {
+  color: #ffd700;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.testimonial-box p {
+  color: #e0e0e0;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.testimonial-box .author {
+  color: #999;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.testimonial-box .author strong {
+  color: #ffffff;
+}
+
+.zumba-schedule caption {
+  caption-side: top;
+  text-align: center;  
+}
+
+/* Responsive */
+/* ===== Responsive ===== */
+
+@media (max-width: 900px) {
+  .zumba-instructor {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .zumba-content, .video-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .zumba-hero {
+    padding: 4rem 1rem;
+  }
+
+  .zumba-hero h1 {
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+  }
+
+  .zumba-hero p {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+  }
+  
+  .video-grid iframe {
+    width: 100%; 
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .zumba-schedule thead {
+    display: none;
+  }
+
+  .zumba-schedule table, 
+  .zumba-schedule tbody, 
+  .zumba-schedule tr, 
+  .zumba-schedule td {
+    display: block;
+    width: 100%;
+  }
+
+  .zumba-schedule tr {
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    overflow: hidden; 
+    background: #1a1a1a; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .zumba-schedule td {
+    padding: 0.75rem 1rem 0.75rem 50%; 
+    text-align: right; 
+    position: relative;
+    border-bottom: 1px solid #333;
+    font-size: 0.95rem;
+  }
+  
+  .zumba-schedule tr td:last-child {
+    border-bottom: none;
+  }
+
+  .zumba-schedule td::before {
+    /* Get the text from the 'data-label' attribute */
+    content: attr(data-label); 
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40%; 
+    text-align: left;
+    font-weight: 700;
+    color: #ff6b35; 
+  }
+
+  .zumba-schedule td .badge {
+    display: inline-block;
+  }
+
+  .zumba-schedule caption {
+    display: none;
+  }
+
+  .badge {
+  padding: 0.3rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.60rem;
+  font-weight: 600;
+}
+}
+
+@media (max-width: 580px) {
+
+  /* --- Hero Section --- */
+  .zumba-hero {
+    padding: 3rem 1rem;
+  }
+
+  .hero-content {
+    margin-top: 80px; 
+    gap: 1rem; 
+    width: 100%;
+  }
+
+  .zumba-hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.5rem); 
+  }
+
+  .zumba-hero p {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+  }
+
+  .hero-stats {
+    gap: 1rem;
+    flex-direction: column;
+  }
+
+  .stat-box {
+    padding: 0.8rem 1rem;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .zumba-card,
+  .instructor-card,
+  .level-box,
+  .expect-box,
+  .testimonial-box {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .zumba-content h2,
+  .zumba-about h2,
+  .zumba-videos h2,
+  .zumba-instructor h2,
+  .zumba-schedule h2,
+  .class-levels h2,
+  .what-expect h2,
+  .testimonials h2 {
+    font-size: 1.8rem;
+  }
+  
+  .video-grid iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .zumba-schedule caption {
+    display: none;
+  }
+}
